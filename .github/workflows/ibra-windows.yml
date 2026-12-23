@@ -1,8 +1,8 @@
 name: Build IBRA Launcher Windows
 on:
   push:
-    branches: [main]
-    paths: [tools/**, overlay/**, branding/**, installer.iss, .github/workflows/ibra-windows.yml]
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: write
