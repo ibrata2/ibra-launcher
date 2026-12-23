@@ -33,12 +33,12 @@ for p in src.rglob('*'):
   detail='''<Border x:Name="ModDetailIbraNightlife" Visibility="Collapsed" Padding="24,22,24,22"><StackPanel><TextBlock Text="IBRA NIGHTLIFE — Business mod (experimental)" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/><TextBlock Text="IBRA NIGHTLIFE adds four businesses, Iraqi voices and configurable guest clothing. The bundled alpha requires ViceHook 0.31.0+ and ViceMenu. Live runner compatibility is not yet verified." Style="{StaticResource PageNote}" TextWrapping="Wrap" Margin="0,8"/><WrapPanel Margin="0,12"><Button Content="Install bundled mod" Click="IbraModInstall_Click" Style="{StaticResource CompactPrimaryButton}" Margin="0,0,8,8"/><Button Content="Download release" Click="IbraModDownload_Click" Style="{StaticResource CompactSecondaryButton}" Margin="0,0,8,8"/><Button Content="Source code" Click="IbraModSource_Click" Style="{StaticResource CompactSecondaryButton}" Margin="0,0,8,8"/><Button Content="Get required ViceHook" Click="IbraHookSource_Click" Style="{StaticResource CompactSecondaryButton}" Margin="0,0,8,8"/></WrapPanel><TextBlock x:Name="IbraModStatus" Style="{StaticResource PanelStatus}" TextWrapping="Wrap"/></StackPanel></Border>'''
   pos='<Border x:Name="ModDetailViceX"';assert t.count(pos)==1;t=t.replace(pos,detail+'\n                                        '+pos)
  p.write_text(t,encoding='utf-8')
-proj=src/'AmericasLauncher.csproj';t=proj.read_text();t=t.replace('<AssemblyName>AmericasLauncher</AssemblyName>','<AssemblyName>IbraLauncher</AssemblyName>\n    <Product>IBRA Launcher</Product>\n    <Company>IBRA PROGRAM</Company>\n    <Authors>Americas Launcher contributors; Ibrahim Al-Khazraji (IBRA fork)</Authors>');t=t.replace('<Resource Include="assets\\logo.png" />','<Resource Include="assets\\logo.png" />\n    <EmbeddedResource Include="assets\\nightlife.zip" LogicalName="Ibra/nightlife.zip" />\n    <Resource Include="assets\\tigris.jpg" />');proj.write_text(t)
+proj=src/'AmericasLauncher.csproj';t=proj.read_text(encoding='utf-8');t=t.replace('<AssemblyName>AmericasLauncher</AssemblyName>','<AssemblyName>IbraLauncher</AssemblyName>\n    <Product>IBRA Launcher</Product>\n    <Company>IBRA PROGRAM</Company>\n    <Authors>Americas Launcher contributors; Ibrahim Al-Khazraji (IBRA fork)</Authors>');t=t.replace('<Resource Include="assets\\logo.png" />','<Resource Include="assets\\logo.png" />\n    <EmbeddedResource Include="assets\\nightlife.zip" LogicalName="Ibra/nightlife.zip" />\n    <Resource Include="assets\\tigris.jpg" />');proj.write_text(t,encoding='utf-8')
 for orig,dest in [('logo.png','logo.png'),('ibra-logo.ico','americas-logo.ico'),('baghdad.jpg','background.jpg'),('tigris.jpg','tigris.jpg')]:shutil.copyfile(root/'branding'/orig,src/'assets'/dest)
 shutil.copyfile(root/'overlay/nightlife.zip',src/'assets/nightlife.zip');shutil.copyfile(root/'overlay/MainWindow.IbraNightlife.cs',src/'MainWindow.IbraNightlife.cs')
 assert hashlib.sha256((src/'assets/nightlife.zip').read_bytes()).hexdigest()=='670b8382311eff682a3fa7faf298474046afb8ccdc46fe1bf5673a2e87b5a173'
 # Source catalog remains identical to upstream. No game or console SDK packages are copied.
-a=json.loads((src/'Data/runners.json').read_text());print('Runner catalog entries:',len(a) if isinstance(a,list) else list(a))
+a=json.loads((src/'Data/runners.json').read_text(encoding='utf-8'));print('Runner catalog entries:',len(a) if isinstance(a,list) else list(a))
 print('Materialized source from',up)
 # Replace upstream optional cover art with original IBRA background.
 cover=src/'assets/covers'
@@ -46,7 +46,7 @@ for file in cover.glob('cover.*'):
  if file.is_file(): file.unlink()
 shutil.copyfile(root/'branding/tigris.jpg',cover/'cover.jpg')
 # Keep only Arabic and English in the user-facing selector, preserve localized sources upstream.
-p=src/'MainWindow.xaml';s=p.read_text();start=s.index('<ComboBox x:Name="LanguageBox"');end=s.index('</ComboBox>',start);part=s[start:end];part=re.sub(r'^\s*<ComboBoxItem Tag="(?!en"|ar")[^\n]+\n','',part,flags=re.M);s=s[:start]+part+s[end:];p.write_text(s)
+p=src/'MainWindow.xaml';s=p.read_text(encoding='utf-8');start=s.index('<ComboBox x:Name="LanguageBox"');end=s.index('</ComboBox>',start);part=s[start:end];part=re.sub(r'^\s*<ComboBoxItem Tag="(?!en"|ar")[^\n]+\n','',part,flags=re.M);s=s[:start]+part+s[end:];p.write_text(s,encoding='utf-8')
 # Local file tests check source identity and the actual mod payload.
 import xml.etree.ElementTree as ET,zipfile
 ET.parse(src/'MainWindow.xaml');ET.parse(src/'AmericasLauncher.csproj')
