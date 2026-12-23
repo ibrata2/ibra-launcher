@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#41474f"/><stop offset=".40" stop-color="#111820"/><stop offset="1" stop-color="#030608"/></linearGradient>
+<linearGradient id="steel" x2=".8" y2="1"><stop stop-color="#faffff"/><stop offset=".27" stop-color="#b0bdc6"/><stop offset=".5" stop-color="#46515c"/><stop offset=".55" stop-color="#f1f6f8"/><stop offset="1" stop-color="#72808a"/></linearGradient>
+<linearGradient id="red" x2=".6" y2="1"><stop stop-color="#ff564d"/><stop offset=".47" stop-color="#cb202b"/><stop offset="1" stop-color="#5a0b16"/></linearGradient>
+<linearGradient id="green" x2=".8" y2="1"><stop stop-color="#88e8ac"/><stop offset="1" stop-color="#087b48"/></linearGradient>
+<linearGradient id="rim" x2=".7" y2="1"><stop stop-color="#f3f7f9"/><stop offset=".2" stop-color="#6d7987"/><stop offset=".52" stop-color="#1b222b"/><stop offset=".76" stop-color="#adb7bf"/><stop offset="1" stop-color="#313741"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#293846"/><stop offset="1" stop-color="#0a0e14" stop-opacity="0"/></radialGradient>
+<clipPath id="cl"><rect x="44" y="44" width="936" height="936" rx="204"/></clipPath>
+</defs>
+<rect x="32" y="32" width="960" height="960" rx="220" fill="#020405" stroke="#10151b" stroke-width="8"/>
+<rect x="44" y="44" width="936" height="936" rx="204" fill="url(#bg)" stroke="url(#rim)" stroke-width="15"/>
+<g clip-path="url(#cl)">
+<ellipse cx="510" cy="380" rx="650" ry="570" fill="url(#glow)"/>
+<path d="M-40 770L730 0H1080V134L174 1024H-40Z" fill="#b2c9df" opacity=".028"/>
+<path d="M164 897H860" stroke="#19242d" stroke-width="4"/>
+<path d="M208 920H816" stroke="#344048" stroke-width="2"/>
+<!-- Iraqi tricolor accent -->
+<path d="M218 822H422L406 850H202Z" fill="url(#red)"/>
+<path d="M440 822H624L608 850H424Z" fill="#edf0f2"/>
+<path d="M642 822H838L822 850H626Z" fill="url(#green)"/>
+<!-- Original launcher emblem: a separated I mast and play-button shaped B -->
+<path d="M249 216H429L406 255H365V690H406L425 730H246L227 690H268V255H227Z" fill="#000" opacity=".65" transform="translate(12 16)"/>
+<path d="M249 216H429L406 255H365V690H406L425 730H246L227 690H268V255H227Z" fill="url(#steel)" stroke="#a1aebb" stroke-width="3" stroke-linejoin="round"/>
+<path d="M438 214 L793 419 Q849 453 804 493 L438 734 L438 632 L708 466 L438 308Z" fill="#000" transform="translate(12 15)" opacity=".65"/>
+<path d="M438 214 L793 419 Q849 453 804 493 L438 734 L438 632 L708 466 L438 308Z" fill="url(#red)" stroke="#ff716b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M442 249L775 442" fill="none" stroke="#ffb0a8" stroke-opacity=".55" stroke-width="4"/>
+<path d="M470 411 L567 467 L470 529Z" fill="url(#steel)"/>
+<path d="M250 220H422M236 694H400" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+</g>
+<rect x="64" y="64" width="896" height="896" rx="183" fill="none" stroke="#dce6ef" opacity=".09" stroke-width="4"/>
+</svg>

@@ -1,4 +1,24 @@
 # IBRA LAUNCHER | إبرا لانشر
-Windows x64 launcher derived from GPL-licensed Americas Launcher. تطوير وتجهيز الهوية والإضافات: إبراهيم الخزرجي — [IBRA PROGRAM](https://ibraprogram.netlify.app/).
+<p align="center"><img src="branding/logo.png" width="160" alt="IBRA Launcher"/></p>
 
-Includes runner catalog and IBRA NIGHTLIFE entry. Only for legally owned, unpacked game files. No games, keys or console SDKs included. Upstream authors and licenses remain credited. Build and testing in progress.
+**تخصيص وبرمجة وتطوير إضافات: إبراهيم الخزرجي — [IBRA PROGRAM](https://ibraprogram.netlify.app/)**
+
+تطبيق Windows x64 مستقل مشتق من المشروع المفتوح [Americas Launcher](https://github.com/isaac-btw/AmericasLauncher). يجمع المشغلات في واجهة عربية RTL وإنجليزية، ويحافظ على وظائف المصدر ومجلدات الحفظ والإعدادات. الهوية والأيقونة والخلفيات الأصلية خاصة بإبرا. نسخة Setup للاستخدام على Windows 10/11، ومجلد تثبيت تختاره وأيقونة على سطح المكتب.
+
+## المميزات
+- بطاقات المشغلات الأصلية في Americas: Darner، VODKA وRDNA، Larpcity، Original CNF، Larp-AMD، Gimzzy، Larp More Better، Project Kovak، MiniXS، FoxHound، ReVIctory، VIctory Bogdy/SandBar، وثلاثة مشغلات مخصصة، وفق توافر المصادر الأصلية. المصدر في هذه النسخة مؤرشف من commit `72274daff89dab5fd72643f11042f8d9c1f81e4d`؛ Runners تُنزّل أو تُبنى من مستودعات مطوريها الشرعية المنشورة كما يحدد كتالوج المصدر. لا يتم نسخ ملفات الألعاب أو مفاتيحها أو ملفات SDK الخاصة بأجهزة الكونسول.
+- صفحات Settings وLaunch وMods وSaves وFolders وRuntime وغيرها من المصدر. احتفظنا بكتالوج المودات الأصلي وأضفنا IBRA NIGHTLIFE حصرياً بقسم Mods.
+- مود IBRA NIGHTLIFE 0.1.0-alpha مدمج بحزمة تحقق SHA-256، مع زر التنصيب في مجلد mods الذي تختاره وزر رابط التحميل الرسمي. يحتاج ViceHook 0.31.0+ وViceMenu؛ لا يتم تركيب الـhook تلقائيًا. يحفظ بيانات المود عند إعادة التنصيب، ويحتفظ بنسخة قديمة قبل الاستبدال. المود تجريبي، لم يخضع للاختبار في اللعبة الحقيقية على كل المشغلات.
+- ملفات لانشر إبرا وإعداداته منفصلة عن لانشر Americas الأصلي. اختر مسار اللعبة ومجلدات التخزين من Settings. لا تحذف الكاش لمجرد الانتقال بين المشغلات. المشغلات التي تستعمل مجلدات ثابتة قد تبقى على AppData، كما في المصدر.
+- التحديث الذاتي يتحقق من هذا المستودع فقط، لا يستبدل إبرا باميريكانس ولا يستعمل مرآة تحديث غير تابعة له.
+
+## التثبيت والاستخدام
+نزّل Setup.exe من Releases، اختر مسار التثبيت، ثم Next / Install. أو فك ضغط حزمة Windows وشغّل IbraLauncher.exe. اختر ملفات لعبتك التي تملكها قانونيًا، ثم المشغّل من Launch. متطلبات المشغّلات تختلف وقد تحتاج أدوات وبيانات إضافية من مطوريها. للاستخدام الأول تأكد من انتهاء عمليات إعداد المشغّل؛ لا تعطّل الحماية أو تتجاوز تحذيرات الأمان. التطبيق نفسه مشغل إدارة، ليس لعبة أو حزمة ملفات ألعاب. لا ندعم محتوى مسرب أو مقرصن.
+
+## English
+A rebranded Windows launcher based on the original Americas Launcher source. Arabic and English UI, original IBRA identity, original runner catalog (official upstream downloads), all inherited mod pages, plus the verified bundled IBRA NIGHTLIFE alpha. The self-update source is this repository. Live compatibility of external runners requires the player's own legitimate game and hardware, and is not guaranteed merely by building the launcher.
+
+## Source and license
+The original source and the original license notices are preserved in `src/`, `LICENSE` and `UPSTREAM-README.md`. Original authors remain credited; this fork's changes/branding are developed for Ibrahim Al-Khazraji. Americas Launcher advertises GPL-3.0-only, individual source notices are preserved verbatim. Runners remain independent projects under their respective licenses; we do not relicense or republish their binaries or game assets. `tools/materialize.py` reproduces the customized source from the pinned upstream commit. `branding/` contains original assets. No affiliation with Rockstar Games, Take-Two, or upstream authors.
+
+[صفحة الإصدارات • Releases](https://github.com/ibrata2/ibra-launcher/releases)

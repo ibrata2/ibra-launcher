@@ -1,0 +1,67 @@
+name: Build IBRA Launcher Windows
+on:
+  push:
+    branches: [main]
+    paths: [tools/**, overlay/**, branding/**, installer.iss, .github/workflows/ibra-windows.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ibra-windows-release
+  cancel-in-progress: false
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: isaac-btw/AmericasLauncher
+          ref: 72274daff89dab5fd72643f11042f8d9c1f81e4d
+          path: .upstream
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Materialize pinned licensed source and IBRA overlays
+        run: python tools/materialize.py . .upstream
+      - name: Restore and publish self-contained x64 WPF executable
+        run: dotnet publish src/AmericasLauncher/AmericasLauncher.csproj -c Release -r win-x64 --self-contained true -p:Version=1.0.0 -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
+      - name: Package portable launcher and Windows setup
+        shell: pwsh
+        run: |
+          if (!(Test-Path publish/IbraLauncher.exe)) { throw 'Expected executable not produced' }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path publish/* -DestinationPath dist/IbraLauncher-v1.0.0-win-x64.zip -Force
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' } }
+          & $iscc installer.iss
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path dist/IBRA-Launcher-Setup-v1.0.0.exe)) { throw 'Setup compilation failed' }
+      - name: Verify installer actually installs executable and uninstaller
+        shell: pwsh
+        run: |
+          $testDir=Join-Path $env:RUNNER_TEMP 'IBRA-Install-Smoke'
+          $p=Start-Process -FilePath (Resolve-Path dist/IBRA-Launcher-Setup-v1.0.0.exe).Path -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$testDir" -Wait -PassThru -WindowStyle Hidden
+          if($p.ExitCode -ne 0 -or !(Test-Path "$testDir/IbraLauncher.exe") -or !(Test-Path "$testDir/unins000.exe")) { throw 'Installer smoke test failed' }
+          $hash=(Get-FileHash publish/IbraLauncher.exe -Algorithm SHA256).Hash
+          if((Get-FileHash "$testDir/IbraLauncher.exe" -Algorithm SHA256).Hash -ne $hash){throw 'Installed EXE differs'}
+          Write-Host 'PASS: Windows Setup installed matching executable and uninstaller.'
+          Get-FileHash dist/* -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content dist/SHA256SUMS.txt
+      - name: Commit materialized source and release catalog
+        shell: pwsh
+        run: |
+          git config user.name 'IBRA build bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src release-notes tests docs assets readme LICENSE CONTRIBUTING.md UPSTREAM-README.md
+          git diff --cached --quiet
+          if($LASTEXITCODE -eq 1){git commit -m 'Materialize IBRA launcher source with original license and credits'; if($LASTEXITCODE -ne 0){throw 'Commit failed'}; git push origin HEAD:main; if($LASTEXITCODE -ne 0){throw 'Source push failed'}}
+      - name: Publish release with Windows Setup and portable ZIP
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag='v1.0.0'; $commit=(git rev-parse HEAD)
+          gh release view $tag *> $null
+          if($LASTEXITCODE -eq 0){throw 'Release already exists; bump version rather than silently replacing.'}
+          gh release create $tag dist/IBRA-Launcher-Setup-v1.0.0.exe dist/IbraLauncher-v1.0.0-win-x64.zip dist/SHA256SUMS.txt --target $commit --title 'IBRA Launcher 1.0.0 — Windows' --notes 'Windows x64 application built and verified by installer smoke test. Arabic/English, upstream runner catalog, built-in mods, and IBRA NIGHTLIFE alpha. External runners and gameplay require separate live testing with your legally owned game; no game files are included.'
+          if($LASTEXITCODE -ne 0){throw 'Release publication failed'}
