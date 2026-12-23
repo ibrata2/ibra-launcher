@@ -2968,6 +2968,15 @@
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <!-- Groups: Trainers, Multiplayer, Game Extension and Fix. Two mods side by side in each group (280 each: 272 plus its 8 px gap) -->
                                     <StackPanel>
+                                    <TextBlock Text="Arabic localization" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Secondary}" Margin="2,14,0,6"/>
+                                    <WrapPanel ItemWidth="280">
+                                        <RadioButton x:Name="ModPickArabicGame" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
+                                            <DockPanel><Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Extension}"><TextBlock Text="&#xE8C1;" Style="{StaticResource ModTileGlyph}"/></Border><StackPanel VerticalAlignment="Center"><TextBlock Text="Game Arabic pack" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/><TextBlock Text="UI and subtitles" Foreground="{DynamicResource Text.Secondary}" FontSize="{StaticResource Type.Small}"/></StackPanel></DockPanel>
+                                        </RadioButton>
+                                        <RadioButton x:Name="ModPickArabicTrainer" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
+                                            <DockPanel><Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Trainer}"><TextBlock Text="&#xE8D7;" Style="{StaticResource ModTileGlyph}"/></Border><StackPanel VerticalAlignment="Center"><TextBlock Text="F4 Arabic language" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/><TextBlock Text="Import your ar.txt" Foreground="{DynamicResource Text.Secondary}" FontSize="{StaticResource Type.Small}"/></StackPanel></DockPanel>
+                                        </RadioButton>
+                                    </WrapPanel>
                                     <TextBlock Text="Trainers" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Secondary}" Margin="2,0,0,6"/>
                                     <WrapPanel ItemWidth="280">
                                     <RadioButton x:Name="ModPickWorldSmith" GroupName="ModPicks" Style="{StaticResource ModPickCard}" IsChecked="True" Checked="ModPick_Checked">
@@ -3707,6 +3716,25 @@
                                                 <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
                                                 <TextBlock Text="Unlock notifications, a progress list and the 100% checklist. Installs Achievements.dll into the runners you choose: Vodka, Community CNF-Larp, Larp-AMD and MiniXS. Press F11 in the game to see the list." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
                                                 <TextBlock Text="Works with: Vodka, Larpcity (Community), Larp More Better, Larp-AMD, MiniXS" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border x:Name="ModDetailArabicGame" Visibility="Collapsed" Padding="24,22,24,22">
+                                            <StackPanel>
+                                                <TextBlock Text="Game Arabic pack" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/>
+                                                <TextBlock Text="Translate menus, phone, HUD and story subtitles. Download from the original translation authors. Game files and third-party installers are not bundled." Style="{StaticResource PageNote}" TextWrapping="Wrap" Margin="0,8"/>
+                                                <TextBlock Text="Enma: Vodka, CNF, Gimzzy, Tequila, LMB and Leila. Darner support is not confirmed. Follow the translator's setup instructions and keep the backup." Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,8"/>
+                                                <WrapPanel Margin="0,12"><Button Content="Get Enma Arabic translation" Click="IbraEnmaArabic_Click" Style="{StaticResource CompactPrimaryButton}" Margin="0,0,8,8"/><Button Content="Enma releases" Click="IbraEnmaRelease_Click" Style="{StaticResource CompactSecondaryButton}" Margin="0,0,8,8"/></WrapPanel>
+                                                <TextBlock Text="Tetn5 v0.8: full Arabic or subtitles only. Vodka and LarpCity documented; Darner not verified. Do not replace your runner or reset your cache to force compatibility." Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,8"/>
+                                                <Button Content="Get Tetn5 Arabic translation" Click="IbraTetnArabic_Click" Style="{StaticResource CompactPrimaryButton}" HorizontalAlignment="Left" Margin="0,8"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border x:Name="ModDetailArabicTrainer" Visibility="Collapsed" Padding="24,22,24,22">
+                                            <StackPanel>
+                                                <TextBlock Text="F4 Arabic language" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/>
+                                                <TextBlock Text="Import the Arabic language text for your existing trainer installation. Only ar.txt is changed; an earlier file is backed up. No game files, controls or shader caches are changed." Style="{StaticResource PageNote}" TextWrapping="Wrap" Margin="0,8"/>
+                                                <TextBlock Text="Choose your trainer's existing mods folder, then your local Arabic ar.txt. Open F4, Settings, Language and select Arabic. Intended for the 2.0.0 language dictionary; in-game rendering must be checked." Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,8"/>
+                                                <WrapPanel Margin="0,12"><Button Content="Install Arabic language file" Click="IbraImportTrainerArabic_Click" Style="{StaticResource CompactPrimaryButton}" Margin="0,0,8,8"/><Button Content="Original trainer downloads" Click="IbraTrainerRelease_Click" Style="{StaticResource CompactSecondaryButton}" Margin="0,0,8,8"/></WrapPanel>
+                                                <TextBlock x:Name="IbraArabicTrainerStatus" Style="{StaticResource PanelStatus}" TextWrapping="Wrap"/>
                                             </StackPanel>
                                         </Border>
                                         <Border x:Name="ModDetailIbraNightlife" Visibility="Collapsed" Padding="24,22,24,22"><StackPanel><TextBlock Text="IBRA NIGHTLIFE — Business mod (experimental)" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/><TextBlock Text="IBRA NIGHTLIFE adds four businesses, Iraqi voices and configurable guest clothing. The bundled alpha requires ViceHook 0.31.0+ and ViceMenu. Live runner compatibility is not yet verified." Style="{StaticResource PageNote}" TextWrapping="Wrap" Margin="0,8"/><WrapPanel Margin="0,12"><Button Content="Install bundled mod" Click="IbraModInstall_Click" Style="{StaticResource CompactPrimaryButton}" Margin="0,0,8,8"/><Button Content="Download release" Click="IbraModDownload_Click" Style="{StaticResource CompactSecondaryButton}" Margin="0,0,8,8"/><Button Content="Source code" Click="IbraModSource_Click" Style="{StaticResource CompactSecondaryButton}" Margin="0,0,8,8"/><Button Content="Get required ViceHook" Click="IbraHookSource_Click" Style="{StaticResource CompactSecondaryButton}" Margin="0,0,8,8"/></WrapPanel><TextBlock x:Name="IbraModStatus" Style="{StaticResource PanelStatus}" TextWrapping="Wrap"/></StackPanel></Border>
