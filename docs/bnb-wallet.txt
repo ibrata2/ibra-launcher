@@ -1,0 +1,8 @@
+BNB Smart Chain wallet (BEP-20)
+
+Address: 0xefEcCE48A9A3298E1a2e7D770Fa3e75794C0E235
+
+Network: BNB Smart Chain (BSC). Send only BNB Smart Chain assets to this address.
+Do not send Bitcoin here, and do not use another network (for example Ethereum) for this address.
+
+Only for AI membership purchases.

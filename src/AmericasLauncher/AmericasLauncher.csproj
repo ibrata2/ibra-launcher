@@ -1,0 +1,100 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>IbraLauncher</AssemblyName>
+    <Product>IBRA Launcher</Product>
+    <Company>IBRA PROGRAM</Company>
+    <Authors>Americas Launcher contributors; Ibrahim Al-Khazraji (IBRA fork)</Authors>
+    <RootNamespace>AmericasLauncher</RootNamespace>
+    <!-- Fallback only. Release builds pass -p:Version from the tag; local builds take it from the nearest git tag (below). -->
+    <_FallbackVersion>3.0.5</_FallbackVersion>
+    <Version>$(_FallbackVersion)</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationIcon>assets\americas-logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DiscordRichPresence" Version="1.2.1.24" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RunnerListChecks" />
+    <InternalsVisibleTo Include="RunnerLogChecks" />
+    <InternalsVisibleTo Include="CustomOrigin" />
+    <InternalsVisibleTo Include="LauncherUpdateChecks" />
+    <InternalsVisibleTo Include="ConfigSaveChecks" />
+    <InternalsVisibleTo Include="VodkaBuildChecks" />
+    <InternalsVisibleTo Include="PortwatchModsChecks" />
+    <InternalsVisibleTo Include="FolderTransferChecks" />
+    <InternalsVisibleTo Include="SharedSavesChecks" />
+    <InternalsVisibleTo Include="ReleaseDownload" />
+    <InternalsVisibleTo Include="DownloadCheckChecks" />
+    <InternalsVisibleTo Include="CustomShadersChecks" />
+    <Content Include="Data\runners.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="assets\lmb\get-runtimes.ps1">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- A built-in copy of the runner list: used (and written back to Data) when Data\runners.json is missing or broken. -->
+    <EmbeddedResource Include="Data\runners.json" LogicalName="Data/runners.json" />
+    <!-- The runtime file list and SHA-256 of each runner (Runtime page). -->
+    <EmbeddedResource Include="Data\runtimes.json" LogicalName="Data/runtimes.json" />
+    <!-- Every release note is shown in Home > Release Notes. -->
+    <EmbeddedResource Include="..\..\release-notes\v*.md" LogicalName="relnotes/%(Filename)%(Extension)" />
+    <!-- Optional cover art (assets\covers\README.md): shown behind the runners instead of the game's splash. -->
+    <EmbeddedResource Include="assets\covers\cover.*" LogicalName="covers/%(Filename)%(Extension)" />
+    <Resource Include="assets\logo.png" />
+    <EmbeddedResource Include="assets\nightlife.zip" LogicalName="Ibra/nightlife.zip" />
+    <Resource Include="assets\tigris.jpg" />
+    <Resource Include="assets\background.jpg" />
+    <Resource Include="assets\americas-logo.ico" />
+  </ItemGroup>
+
+  <!--
+    Local builds (dotnet run / build) use the nearest version tag (vX.Y.Z; other tags, prereleases such as v3.0.6-rc1 and four-part tags are skipped), such as v3.0.5, as the version, so the app and its
+    update check see the same version as the release. It runs only while Version is still the fallback, so a
+    -p:Version passed on the command line (release.yml) is kept. Without git, or with no vX.Y.Z tag, the fallback is used.
+  -->
+  <Target Name="VersionFromGitTag" BeforeTargets="GetAssemblyVersion" Condition="'$(Version)' == '$(_FallbackVersion)'">
+    <Exec Command="git describe --tags --abbrev=0 --match &quot;[vV][0-9]*.[0-9]*.[0-9]*&quot; --exclude &quot;[vV]*[!0-9.]*&quot; --exclude &quot;*.*.*.*&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" EchoOff="true"
+          ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_GitTag" />
+      <Output TaskParameter="ExitCode" PropertyName="_GitTagExit" />
+    </Exec>
+    <PropertyGroup Condition="'$(_GitTagExit)' == '0' and $([System.Text.RegularExpressions.Regex]::IsMatch('$(_GitTag)', '^[vV]?\d+\.\d+\.\d+$'))">
+      <Version>$(_GitTag.TrimStart('v').TrimStart('V'))</Version>
+    </PropertyGroup>
+  </Target>
+
+  <!--
+    The short git commit this build was made from, shown at the bottom of Settings > General. A generated file in obj
+    holds it; without git (or outside a checkout) it says unknown.
+  -->
+  <Target Name="WriteBuildCommit" BeforeTargets="BeforeCompile;CoreCompile">
+    <Exec Command="git rev-parse --short HEAD" WorkingDirectory="$(MSBuildProjectDirectory)" EchoOff="true"
+          ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_BuildCommitRaw" />
+      <Output TaskParameter="ExitCode" PropertyName="_BuildCommitExit" />
+    </Exec>
+    <PropertyGroup Condition="'$(_BuildCommitExit)' == '0' and $([System.Text.RegularExpressions.Regex]::IsMatch('$(_BuildCommitRaw)', '^[0-9a-f]{4,40}$'))">
+      <_BuildCommit>$(_BuildCommitRaw)</_BuildCommit>
+    </PropertyGroup>
+    <PropertyGroup>
+      <_BuildCommit Condition="'$(_BuildCommit)' == ''">unknown</_BuildCommit>
+      <_BuildCommitFile>$(IntermediateOutputPath)BuildCommit.g.cs</_BuildCommitFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_BuildCommitFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+      Lines="namespace AmericasLauncher%3B;%0Ainternal static class BuildInfo%0A{%0A    public const string Commit = &quot;$(_BuildCommit)&quot;%3B%0A}" />
+    <ItemGroup>
+      <Compile Include="$(_BuildCommitFile)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

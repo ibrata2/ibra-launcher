@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>RunnerSelectionChecks</AssemblyName>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/AmericasLauncher/Models/RunnerIds.cs" />
+    <Compile Include="../../src/AmericasLauncher/Models/BuiltInRunners.cs" />
+    <Compile Include="../../src/AmericasLauncher/Models/AppConfig.cs" />
+    <Compile Include="../../src/AmericasLauncher/Models/LarpCityHdr.cs" />
+    <Compile Include="../../src/AmericasLauncher/Services/RunnerIdMigration.cs" />
+    <Compile Include="../../src/AmericasLauncher/Models/RunnerProfile.cs" />
+    <Compile Include="../../src/AmericasLauncher/Models/RunnerCard.cs" />
+    <Compile Include="../../src/AmericasLauncher/Models/RunnerDefinition.cs" />
+    <Compile Include="../../src/AmericasLauncher/Models/RunnerRegistry.cs" />
+    <Compile Include="../../src/AmericasLauncher/Services/RunnerSelectionState.cs" />
+  </ItemGroup>
+</Project>

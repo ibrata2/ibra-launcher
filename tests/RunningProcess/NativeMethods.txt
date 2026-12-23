@@ -1,0 +1,4 @@
+OpenProcess
+QueryFullProcessImageName
+GetExitCodeProcess
+TerminateProcess

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Americas Launcher for Windows">
+  <title>Americas Launcher for Windows</title>
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c0f1f"/>
+      <stop offset="0.55" stop-color="#161338"/>
+      <stop offset="1" stop-color="#25122f"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c42b1c"/>
+      <stop offset="0.5" stop-color="#6b6fb5" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0067c0"/>
+    </linearGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c42b1c"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#0067c0"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="0" cy="0" r="1">
+      <stop offset="0" stop-color="#c42b1c" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#c42b1c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="1" cy="1" r="1">
+      <stop offset="0" stop-color="#0067c0" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#0067c0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip"><rect x="2" y="2" width="1196" height="336" rx="26"/></clipPath>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="336" rx="26" fill="url(#card)"/>
+  <g clip-path="url(#clip)">
+    <ellipse cx="0" cy="0" rx="520" ry="260" fill="url(#glowRed)"/>
+    <ellipse cx="1200" cy="340" rx="560" ry="280" fill="url(#glowBlue)"/>
+  </g>
+  <rect x="2" y="2" width="1196" height="336" rx="26" fill="none" stroke="url(#edge)" stroke-width="2"/>
+
+  <rect x="536" y="24" width="128" height="90" rx="22" fill="#f3f4ff"/>
+  <rect x="536" y="24" width="128" height="90" rx="22" fill="none" stroke="url(#edge)" stroke-width="2"/>
+  <image x="552" y="38" width="96" height="58.6" xlink:href="data:image/png;base64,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"/>
+
+  <text x="600" y="180" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="1">Americas Launcher</text>
+  <rect x="470" y="200" width="260" height="4" rx="2" fill="url(#flag)"/>
+  <text x="600" y="250" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="28" font-weight="600" fill="#dfe3ff">The modern launcher for Windows</text>
+  <text x="600" y="288" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" fill="#9aa1cf">Install, build and play your runners with your own game files.</text>
+</svg>
