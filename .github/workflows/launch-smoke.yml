@@ -1,0 +1,33 @@
+name: Windows launcher launch smoke test
+on:
+  push:
+    branches: ['qa/windows-launch']
+    paths: ['.github/workflows/launch-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  launch-test:
+    runs-on: windows-latest
+    steps:
+      - name: Download official IBRA Launcher release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release download v1.0.0 -R ibrata2/ibra-launcher --pattern 'IBRA-Launcher-Setup-v1.0.0.exe' --pattern 'SHA256SUMS.txt'
+          if($LASTEXITCODE -ne 0){throw 'Download failed'}
+          $line=(Get-Content SHA256SUMS.txt | Where-Object {$_ -match 'IBRA-Launcher-Setup-v1.0.0.exe'})
+          $expected=($line -split '\s+')[0]
+          if((Get-FileHash IBRA-Launcher-Setup-v1.0.0.exe -Algorithm SHA256).Hash -ne $expected){throw 'Hash differs'}
+      - name: Install and start application without game files
+        shell: pwsh
+        run: |
+          $dir=Join-Path $env:RUNNER_TEMP IBRA-Launcher-Test
+          $p=Start-Process -FilePath (Resolve-Path IBRA-Launcher-Setup-v1.0.0.exe).Path -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$dir" -Wait -PassThru -WindowStyle Hidden
+          if ($p.ExitCode -ne 0){throw 'Installer failed'}
+          $app=Start-Process -FilePath "$dir/IbraLauncher.exe" -WorkingDirectory "$dir" -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 12
+          $app.Refresh()
+          if($app.HasExited){throw "App exited early: $($app.ExitCode)"}
+          Write-Host "PASS: launcher process remained running for 12 seconds. Window title: $($app.MainWindowTitle)"
+          Stop-Process -Id $app.Id
