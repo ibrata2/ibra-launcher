@@ -2743,5 +2743,20 @@ Source code ||| الكود المصدري
 Get required ViceHook ||| تحميل ViceHook المطلوب
 Developed and customized by Ibrahim Al-Khazraji ||| برمجة وتطوير وتخصيص إبراهيم الخزرجي
 IBRA NIGHTLIFE adds four businesses, Iraqi voices and configurable guest clothing. The bundled alpha requires ViceHook 0.31.0+ and ViceMenu. Live runner compatibility is not yet verified. ||| يضيف المود أربعة مشاريع وأصواتاً عراقية وملابس زبائن قابلة للتخصيص. يتطلب الإصدار التجريبي ViceHook 0.31.0+ وViceMenu. التوافق داخل اللعبة لم يُختبر بعد.
+Arabic localization ||| التعريب
+Game Arabic pack ||| تعريب اللعبة
+UI and subtitles ||| الواجهة والحوارات
+F4 Arabic language ||| تعريب قائمة F4
+Import your ar.txt ||| استيراد ملف ar.txt
+Translate menus, phone, HUD and story subtitles. Download from the original translation authors. Game files and third-party installers are not bundled. ||| تعريب القوائم والهاتف وواجهة اللعب والحوارات. التحميل من مطوري التعريب الأصليين. لا تتضمن الحزمة ملفات اللعبة أو مثبتات خارجية.
+Enma: Vodka, CNF, Gimzzy, Tequila, LMB and Leila. Darner support is not confirmed. Follow the translator's setup instructions and keep the backup. ||| إنما: يدعم Vodka وCNF وGimzzy وTequila وLMB وLeila. لم يتأكد دعم Darner. اتبع شرح المطور واحتفظ بالنسخة الاحتياطية.
+Get Enma Arabic translation ||| تحميل تعريب إنما
+Enma releases ||| إصدارات إنما
+Tetn5 v0.8: full Arabic or subtitles only. Vodka and LarpCity documented; Darner not verified. Do not replace your runner or reset your cache to force compatibility. ||| Tetn5 v0.8: تعريب كامل أو الحوارات فقط. يدعم Vodka وLarpCity وفق التوثيق؛ Darner غير مؤكد. لا تستبدل المشغل أو تحذف الكاش لفرض التوافق.
+Get Tetn5 Arabic translation ||| تحميل تعريب Tetn5
+Import the Arabic language text for your existing trainer installation. Only ar.txt is changed; an earlier file is backed up. No game files, controls or shader caches are changed. ||| استيراد ملف لغة القائمة المثبتة. يُغيّر ar.txt فقط ويحتفظ بنسخة من ملف اللغة السابق. لا تغيير في ملفات اللعبة أو التحكم أو الشيدرات.
+Choose your trainer's existing mods folder, then your local Arabic ar.txt. Open F4, Settings, Language and select Arabic. Intended for the 2.0.0 language dictionary; in-game rendering must be checked. ||| اختر مجلد مودات القائمة الموجود ثم ملف ar.txt العربي. افتح F4 ثم الإعدادات ثم اللغة واختر العربية. الملف مخصص لقاموس الإصدار 2.0.0؛ يجب اختبار ظهور الحروف داخل اللعبة.
+Install Arabic language file ||| تنصيب ملف التعريب
+Original trainer downloads ||| تنزيل القائمة من المصدر
 """;
 }
