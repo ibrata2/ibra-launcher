@@ -1,7 +1,7 @@
 [Setup]
 AppId={{C97B0F6A-7380-4EF7-A98C-D22590FF56D1}
 AppName=IBRA Launcher
-AppVersion=1.0.1
+AppVersion=1.0.2
 AppPublisher=Ibrahim Al-Khazraji / IBRA PROGRAM
 AppPublisherURL=https://ibraprogram.netlify.app/
 AppSupportURL=https://github.com/ibrata2/ibra-launcher/issues
@@ -12,7 +12,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 OutputDir=dist
-OutputBaseFilename=IBRA-Launcher-Setup-v1.0.1
+OutputBaseFilename=IBRA-Launcher-Setup-v1.0.2
 SetupIconFile=branding\ibra-logo.ico
 UninstallDisplayIcon={app}\IbraLauncher.exe
 Compression=lzma2
