@@ -51,7 +51,9 @@ public partial class App : Application
         Services.ThemeService.Apply(startup.Config.Theme);
         Exit += (_, _) => Services.ThemeService.Shutdown();
         base.OnStartup(e);
-        new MainWindow(startup, profiles, args).Show();
+        var window = new MainWindow(startup, profiles, args);
+        window.AddLiveSubtitlesButton();
+        window.Show();
     }
 
     private readonly List<DateTime> _recentErrors = new();
