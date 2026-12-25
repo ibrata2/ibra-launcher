@@ -5,6 +5,13 @@ namespace AmericasLauncher.Services;
 public static partial class Localizer
 {
     private const string ArData = """
+VODKA IBRA — standalone Windows app ||| فودكا إبرا – تطبيق ويندوز مستقل
+Independent application library. Not a game runner. Choose a destination for its portable EXE. ||| مكتبة تطبيقات مستقلة، وليست محرك ألعاب. اختر مكان حفظ الملف التنفيذي المحمول.
+Install VODKA IBRA (portable) ||| تثبيت فودكا إبرا (محمول)
+Choose VODKA IBRA destination ||| اختر مكان تثبيت فودكا إبرا
+Downloading and verifying VODKA IBRA... ||| جاري تنزيل فودكا إبرا والتحقق منه...
+VODKA IBRA installed and verified. Open the downloaded EXE to use it. ||| تم تثبيت فودكا إبرا والتحقق منه. افتح الملف التنفيذي لاستخدامه.
+VODKA IBRA installation failed. Existing files were not replaced. ||| فشل تثبيت فودكا إبرا. لم تُستبدل الملفات الموجودة.
 Actions ||| الإجراءات
 Updates ||| التحديثات
 Check for all updates ||| التحقق من كل التحديثات

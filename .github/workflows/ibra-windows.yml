@@ -34,23 +34,25 @@ jobs:
             if (!$body -or !$ar.Contains("$body ||| ")) { throw "Missing Arabic install instructions: $($card.GetAttribute('Name', $ns))" }
           }
           Write-Host "PASS: $($cards.Count) mod cards with bilingual instructions"
+      - name: Test independent application download and integrity
+        run: dotnet run --project tests/IbraStandaloneInstallChecks -c Release
       - name: Restore and publish self-contained x64 WPF executable
-        run: dotnet publish src/AmericasLauncher/AmericasLauncher.csproj -c Release -r win-x64 --self-contained true -p:Version=1.0.2 -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
+        run: dotnet publish src/AmericasLauncher/AmericasLauncher.csproj -c Release -r win-x64 --self-contained true -p:Version=1.0.3 -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
       - name: Package portable launcher and Windows setup
         shell: pwsh
         run: |
           if (!(Test-Path publish/IbraLauncher.exe)) { throw 'Expected executable not produced' }
           New-Item -ItemType Directory -Force dist | Out-Null
-          Compress-Archive -Path publish/* -DestinationPath dist/IbraLauncher-v1.0.2-win-x64.zip -Force
+          Compress-Archive -Path publish/* -DestinationPath dist/IbraLauncher-v1.0.3-win-x64.zip -Force
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' } }
           & $iscc installer.iss
-          if ($LASTEXITCODE -ne 0 -or !(Test-Path dist/IBRA-Launcher-Setup-v1.0.2.exe)) { throw 'Setup compilation failed' }
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path dist/IBRA-Launcher-Setup-v1.0.3.exe)) { throw 'Setup compilation failed' }
       - name: Verify installer actually installs executable and uninstaller
         shell: pwsh
         run: |
           $testDir=Join-Path $env:RUNNER_TEMP 'IBRA-Install-Smoke'
-          $p=Start-Process -FilePath (Resolve-Path dist/IBRA-Launcher-Setup-v1.0.2.exe).Path -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$testDir" -Wait -PassThru -WindowStyle Hidden
+          $p=Start-Process -FilePath (Resolve-Path dist/IBRA-Launcher-Setup-v1.0.3.exe).Path -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$testDir" -Wait -PassThru -WindowStyle Hidden
           if($p.ExitCode -ne 0 -or !(Test-Path "$testDir/IbraLauncher.exe") -or !(Test-Path "$testDir/unins000.exe")) { throw 'Installer smoke test failed' }
           $hash=(Get-FileHash publish/IbraLauncher.exe -Algorithm SHA256).Hash
           if((Get-FileHash "$testDir/IbraLauncher.exe" -Algorithm SHA256).Hash -ne $hash){throw 'Installed EXE differs'}
@@ -66,8 +68,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag='v1.0.2'; $commit=(git rev-parse HEAD)
+          $tag='v1.0.3'; $commit=(git rev-parse HEAD)
           gh release view $tag *> $null
           if($LASTEXITCODE -eq 0){throw 'Release already exists; bump version rather than silently replacing.'}
-          gh release create $tag dist/IBRA-Launcher-Setup-v1.0.2.exe dist/IbraLauncher-v1.0.2-win-x64.zip dist/SHA256SUMS.txt --target $commit --title 'IBRA Launcher 1.0.2 — Windows' --notes 'Windows x64 application built and verified by installer smoke test. Arabic/English, upstream runner catalog, built-in mods, IBRA NIGHTLIFE alpha, Arabic UI/subtitles author download catalog and local F4 Arabic dictionary importer. Every mod now has Arabic and English installation and destination guidance. Third-party packs are not bundled. External runners and gameplay require separate live testing with your legally owned game; no game files are included.'
+          gh release create $tag dist/IBRA-Launcher-Setup-v1.0.3.exe dist/IbraLauncher-v1.0.3-win-x64.zip dist/SHA256SUMS.txt --target $commit --title 'IBRA Launcher 1.0.3 — Windows' --notes 'Windows x64 application built and verified by installer smoke test. Includes standalone VODKA IBRA verified portable download in Settings. Arabic/English, upstream runner catalog, built-in mods, IBRA NIGHTLIFE alpha, Arabic UI/subtitles author download catalog and local F4 Arabic dictionary importer. Every mod now has Arabic and English installation and destination guidance. Third-party packs are not bundled. External runners and gameplay require separate live testing with your legally owned game; no game files are included.'
           if($LASTEXITCODE -ne 0){throw 'Release publication failed'}

@@ -44,6 +44,7 @@ public partial class MainWindow : Window
     internal MainWindow(RunnerStartup startup, IReadOnlyList<RunnerProfile> profiles, string[] args)
     {
         InitializeComponent();
+        AddIbraStandaloneAppCard();
         ShowBuildCommit();
         _runners.ConfirmReplaceLocalChanges = AskReplaceLocalChanges;
         WireProgressSweep();
