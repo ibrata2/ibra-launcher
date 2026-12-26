@@ -52,6 +52,7 @@
     <EmbeddedResource Include="assets\covers\cover.*" LogicalName="covers/%(Filename)%(Extension)" />
     <Resource Include="assets\logo.png" />
     <EmbeddedResource Include="assets\nightlife.zip" LogicalName="Ibra/nightlife.zip" />
+    <EmbeddedResource Include="assets\ibra-trainer.zip" LogicalName="Ibra/ibra-trainer.zip" />
     <Resource Include="assets\tigris.jpg" />
     <Resource Include="assets\background.jpg" />
     <Resource Include="assets\americas-logo.ico" />

@@ -118,6 +118,7 @@ public partial class MainWindow
     private void RefreshModsPage()
     {
         if (ModsPathBox == null) return;
+        EnsureIbraTrainerCard();
         RefreshWorldSmithPanel();
         RefreshLeonidaPanel();
         RefreshMenyooPanel();
