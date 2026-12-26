@@ -151,7 +151,7 @@ public sealed class LaunchService
         var psi = new ProcessStartInfo
         {
             FileName = Environment.GetEnvironmentVariable("ComSpec") ?? "cmd.exe",
-            Arguments = "/d /c \"\"%AL_EXE%\" %AL_ARGS% >>\"%AL_LOG%\" 2>&1\"",
+            Arguments = CmdArguments(args),
             WorkingDirectory = workDir,
             UseShellExecute = false,
             CreateNoWindow = true,
@@ -171,6 +171,13 @@ public sealed class LaunchService
         _ = Task.Run(() => FollowGameAsync(process, diagnosis, log, onExited, onProblem, ct, guarded));
         return process;
     }
+
+    // Windows removes a variable that is set to an empty text. cmd then passes the literal %AL_ARGS% to the runner,
+    // which rejects it as an unknown command. A runner without arguments must not mention the variable at all.
+    internal static string CmdArguments(string args) =>
+        string.IsNullOrWhiteSpace(args)
+            ? "/d /c \"\"%AL_EXE%\" >>\"%AL_LOG%\" 2>&1\""
+            : "/d /c \"\"%AL_EXE%\" %AL_ARGS% >>\"%AL_LOG%\" 2>&1\"";
 
     private static Process StartProcess(ProcessStartInfo psi)
     {

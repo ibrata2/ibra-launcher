@@ -286,7 +286,7 @@
     "dependencies": [],
     "buildCommands": [],
     "exe": "darner.exe",
-    "launchArgs": "",
+    "launchArgs": "run \"{gameExe}\" --execute",
     "notes": "IBRA edition for Nvidia cards. Starts your installed Darner with its own launch options, and continues the same saves.",
     "recommended": {
       "both": {

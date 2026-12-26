@@ -73,6 +73,8 @@ internal static class RunnerRegistryChecks
         if (preferred.Any(group => group.Count() > 1))
             throw new Exception("More than one runner is the default for an unidentified executable.");
         CheckSharedEngines(registry);
+        if (LaunchService.CmdArguments("").Contains("AL_ARGS") || !LaunchService.CmdArguments("run").Contains("%AL_ARGS%"))
+            throw new Exception("A runner without arguments receives the literal %AL_ARGS%.");
         CheckShortcutArguments(registry);
         Console.WriteLine("Runner catalog, page and dedicated action checks passed.");
     }
@@ -91,6 +93,8 @@ internal static class RunnerRegistryChecks
             foreach (var (id, engine) in new[] { (RunnerIds.IbraDarner, RunnerIds.Darner), (RunnerIds.IbraVodka, RunnerIds.Vodka) })
             {
                 var profile = registry.FindProfile(id) ?? throw new Exception($"Missing profile for {id}.");
+                // An empty launchArgs opened the runner without a game (v1.0.5).
+                if (profile.LaunchArgs != "run \"{gameExe}\" --execute") throw new Exception($"{id} does not start the game.");
                 if (profile.Definition.EngineId != engine) throw new Exception($"{id} starts the wrong engine.");
                 RunnerService.EngineExe = key => installed.GetValueOrDefault(key);
                 if (RunnerService.ExePath(profile) != installed[engine]
