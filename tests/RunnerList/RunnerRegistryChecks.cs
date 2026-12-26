@@ -38,7 +38,7 @@ internal static class RunnerRegistryChecks
         // The sidebar and the individual cards use the same runner IDs on both pages.
         var launchBadges = registry.LaunchGameCards.Where(card => card.IsNew).Select(card => card.NewTagKey);
         var otherBadges = registry.OtherRunnerCards([]).Where(card => card.IsNew).Select(card => card.NewTagKey);
-        CheckIds("Launch Game badges", ["runner:vodka", "runner:vodka-rdna"], launchBadges);
+        CheckIds("Launch Game badges", ["runner:ibra-darner", "runner:ibra-vodka", "runner:vodka", "runner:vodka-rdna"], launchBadges);
         CheckIds("Other Runners badges", ["runner:minixs", "runner:cnf-gimzzy"], otherBadges);
 
         foreach (var runner in Enum.GetValues<CnfRunner>())
@@ -72,8 +72,43 @@ internal static class RunnerRegistryChecks
             .GroupBy(entry => entry.ExistingInstallation.RelativeExe, StringComparer.OrdinalIgnoreCase);
         if (preferred.Any(group => group.Count() > 1))
             throw new Exception("More than one runner is the default for an unidentified executable.");
+        CheckSharedEngines(registry);
         CheckShortcutArguments(registry);
         Console.WriteLine("Runner catalog, page and dedicated action checks passed.");
+    }
+
+    // IBRA Darner and IBRA Vodka start the engine that is installed for the original card.
+    private static void CheckSharedEngines(RunnerRegistry registry)
+    {
+        var installed = new Dictionary<string, string>
+        {
+            [RunnerIds.Darner] = Path.GetFullPath(Path.Combine("game", "darner.exe")),
+            [RunnerIds.Vodka] = Path.GetFullPath(Path.Combine("vodka", "vodka.exe"))
+        };
+        var before = RunnerService.EngineExe;
+        try
+        {
+            foreach (var (id, engine) in new[] { (RunnerIds.IbraDarner, RunnerIds.Darner), (RunnerIds.IbraVodka, RunnerIds.Vodka) })
+            {
+                var profile = registry.FindProfile(id) ?? throw new Exception($"Missing profile for {id}.");
+                if (profile.Definition.EngineId != engine) throw new Exception($"{id} starts the wrong engine.");
+                RunnerService.EngineExe = key => installed.GetValueOrDefault(key);
+                if (RunnerService.ExePath(profile) != installed[engine]
+                    || RunnerService.RunDir(profile) != Path.GetDirectoryName(installed[engine]))
+                    throw new Exception($"{id} does not start the installed {engine}.");
+                RunnerService.EngineExe = _ => null;
+                if (File.Exists(RunnerService.ExePath(profile))) throw new Exception($"{id} looks installed without its engine.");
+            }
+            var vodka = registry.FindProfile(RunnerIds.Vodka)!;
+            var ibra = registry.FindProfile(RunnerIds.IbraVodka)!;
+            if (RunnerService.VodkaDataRootFor(ibra) == RunnerService.VodkaDataRootFor(vodka))
+                throw new Exception("IBRA Vodka must not write to Vodka's saves.");
+            if (RunnerService.VodkaModsFor(ibra) != RunnerService.VodkaModsFor(vodka))
+                throw new Exception("IBRA Vodka must load Vodka's mods.");
+            if (SaveSourceIds.ForRunner(RunnerIds.IbraDarner) != RunnerIds.Darner)
+                throw new Exception("IBRA Darner must continue Darner's saves.");
+        }
+        finally { RunnerService.EngineExe = before; }
     }
 
     private static void CheckShortcutArguments(RunnerRegistry registry)
@@ -93,6 +128,8 @@ internal static class RunnerRegistryChecks
         }
 
         Check(RunnerIds.VodkaRdna, "--play vodka-rdna --console s --close-on-start --tray");
+        Check(RunnerIds.IbraDarner, "--play ibra-darner --close-on-start --tray");
+        Check(RunnerIds.IbraVodka, "--play ibra-vodka --console s --close-on-start --tray");
         Check(RunnerIds.Bogdy, "--play victory-bogdy --close-on-start --tray");
         Check(RunnerIds.CnfGimzzy, "--play cnf-gimzzy --exit-on-close --tray");
         Check(RunnerIds.CnfAmd, "--play cnf-amd --console s --exit-on-close --tray");

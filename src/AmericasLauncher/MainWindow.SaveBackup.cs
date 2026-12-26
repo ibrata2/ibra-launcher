@@ -77,6 +77,7 @@ public partial class MainWindow
             new("VIctory Based Runners", FindSavesFolderIn(victory), victory, false, SaveSourceId: SaveSourceIds.VictoryBased),
             RunnerSource(BuiltInRunners.Vodka, VodkaSavesFolder(), vodka ?? "Vodka's data folder (not set)", redirectedVodka != null),
             DataFolderSource(BuiltInRunners.VodkaRdna, FamilyDataFolder(RunnerIds.VodkaRdna)),
+            DataFolderSource(BuiltInRunners.IbraVodka, IbraVodkaDataFolder()),
             // Bogdy is started with its own profile, so its data folder is the one that profile passes to the game.
             DataFolderSource(BuiltInRunners.Bogdy, bogdyData ?? Path.Combine(BogdyPackage.Root, "data")),
             DataFolderSource(BuiltInRunners.Lmb, Path.Combine(LmbService.Root, "data")),

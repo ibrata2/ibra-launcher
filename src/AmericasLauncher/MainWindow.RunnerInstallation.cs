@@ -65,6 +65,11 @@ public partial class MainWindow
                 ConfigureButtons: ApplyBogdyButtons,
                 PrepareSetup: () => BogdyInstallAsync(null)),
 
+            InstallationKind.SharedEngine => new(
+                InstallFromCard: () => OpenEngineCardAsync(profile),
+                ConfigureButtons: () => ApplySharedEngineButtons(profile),
+                PrepareSetup: () => PrepareSharedEngineAsync(profile)),
+
             InstallationKind.DedicatedRelease => new(
                 InstallFromCard: () =>
                 {

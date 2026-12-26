@@ -29,7 +29,8 @@ internal enum InstallationKind
     BogdyPackage,
     DedicatedRelease,  // Darner, FoxHound, ReVIctory and MiniXS own their install dialogs.
     CnfPackage,
-    LmbPackage
+    LmbPackage,
+    SharedEngine      // IBRA editions start the executable of another installed runner. They download nothing.
 }
 
 internal static class InstallationMethods
@@ -85,6 +86,8 @@ internal sealed class RunnerDefinition
         _ => null
     };
     public CnfRunner? Cnf { get; }
+    /// <summary>The runner whose installed executable this one starts, or null when it has its own.</summary>
+    public string? EngineId { get; }
     public InstallationLayout ExistingInstallation { get; }
     public IReadOnlyList<InstallationKind> InstallationMethods { get; }
     public InstallationKind DefaultInstallationMethod => InstallationMethods[0];
@@ -93,7 +96,7 @@ internal sealed class RunnerDefinition
     public RunnerDefinition(string id, RunnerPage page, InstallationKind[] methods, LauncherOptions launcherOptions,
         RunnerCapability capabilities = RunnerCapability.None, CnfRunner? cnf = null,
         LaunchOptionFormat launchOptions = LaunchOptionFormat.Default,
-        InstallationLayout? existingInstallation = null)
+        InstallationLayout? existingInstallation = null, string? engineId = null)
     {
         if (methods.Length == 0 || methods.Distinct().Count() != methods.Length)
             throw new ArgumentException("Expected one or more distinct installation methods.", nameof(methods));
@@ -106,6 +109,9 @@ internal sealed class RunnerDefinition
         LaunchOptions = launchOptions;
         ExistingInstallation = existingInstallation ?? InstallationLayout.Unsupported;
         Cnf = cnf;
+        if (methods.Contains(InstallationKind.SharedEngine) != (engineId != null))
+            throw new ArgumentException("A shared engine needs the ID of the runner it starts.", nameof(engineId));
+        EngineId = engineId;
         InstallationMethods = Array.AsReadOnly(methods.ToArray());
         _capabilities = capabilities;
     }

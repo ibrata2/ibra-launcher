@@ -12,6 +12,9 @@ internal static class RunnerIds
     public const string Vodka = "vodka";
     public const string VodkaRdna = "vodka-rdna";
     public const string Kovak = "kovak";
+    // IBRA editions: their own card, launch options and play time, on top of the engine that is already installed.
+    public const string IbraDarner = "ibra-darner";
+    public const string IbraVodka = "ibra-vodka";
     public const string Bogdy = "victory-bogdy";
     public const string Darner = "darner";
     public const string FoxHound = "foxhound";

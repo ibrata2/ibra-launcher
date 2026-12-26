@@ -63,6 +63,7 @@ public partial class MainWindow
             InstallationKind.GitHubRelease => CheckVodkaReleaseAsync(profile),
             InstallationKind.ChannelSource => CheckSourceChannelUpdatesAsync(profile),
             InstallationKind.GitSource => RefreshVersionAsync(),
+            InstallationKind.SharedEngine => CheckSharedEngineAsync(profile),
             _ => Task.CompletedTask
         };
     }

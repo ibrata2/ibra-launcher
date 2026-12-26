@@ -22,7 +22,7 @@ public sealed class LaunchService
     internal static string? ResolvePresetValue(RunnerProfile profile, string value, string runDir, string workDir)
     {
         if (!value.StartsWith("{sourceDir}", StringComparison.OrdinalIgnoreCase)) return value;
-        var vodka = profile.Definition.Id == RunnerIds.Vodka;
+        var vodka = profile.Definition.Id is RunnerIds.Vodka or RunnerIds.IbraVodka;
         if (!vodka && RunnerService.LinkedExe(profile) == null) return value;
 
         var path = value.Replace(@"{sourceDir}\target\release", workDir, StringComparison.OrdinalIgnoreCase)
@@ -96,7 +96,9 @@ public sealed class LaunchService
             // any paths already supplied by a preset or the player's launch options.
             if (RunnerService.SeparateDataRoot(profile) is { } root)
             {
-                env.TryAdd(prefix + "CACHE_DIR", Path.Combine(root, "cache"));
+                // The same engine compiles the same shaders: IBRA Vodka reuses Vodka's cache instead of building a second one.
+                var cacheRoot = profile.Definition.Id == RunnerIds.IbraVodka ? RunnerService.VodkaRootDirectory : root;
+                env.TryAdd(prefix + "CACHE_DIR", Path.Combine(cacheRoot, "cache"));
                 if (!env.ContainsKey(prefix + "DATA_DIR"))
                     env[prefix + "DATA_DIR"] = RunnerService.VodkaDataRootFor(profile);
             }

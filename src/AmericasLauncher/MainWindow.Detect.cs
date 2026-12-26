@@ -96,7 +96,9 @@ public partial class MainWindow
                 .Select(k => k.Exe).ToHashSet(StringComparer.OrdinalIgnoreCase);
             foreach (var (game, process, started) in found)
             {
-                var justEnded = _gameEnded.TryGetValue(game.Key, out var at) && Stopwatch.GetElapsedTime(at) < EndGrace;
+                // An IBRA edition and its engine share one exe: a game that just closed on one card is not a new game on the other.
+                var justEnded = known.Any(k => string.Equals(k.Exe, game.Exe, StringComparison.OrdinalIgnoreCase)
+                    && _gameEnded.TryGetValue(k.Key, out var at) && Stopwatch.GetElapsedTime(at) < EndGrace);
                 if (_playRuns.ContainsKey(game.Key) || own.Contains(game.Exe) || justEnded || process.HasExited) process.Dispose();
                 else AdoptGame(game, process, started);
             }

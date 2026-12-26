@@ -102,6 +102,7 @@ public static class CoverPortraits
     private static readonly Dictionary<string, int> Known = new(StringComparer.OrdinalIgnoreCase)
     {
         [RunnerIds.Custom] = 0, [RunnerIds.Custom2] = 1, [RunnerIds.Custom3] = 9, [RunnerIds.Darner] = 2, [RunnerIds.Sandbar] = 3, [RunnerIds.Bogdy] = 7,
+        [RunnerIds.IbraDarner] = 2, [RunnerIds.IbraVodka] = 5,
         [RunnerIds.Vodka] = 5, [RunnerIds.VodkaRdna] = 9, [RunnerIds.FoxHound] = 4, [RunnerIds.ReVictory] = 8,
         [RunnerIds.CnfCommunity] = 6, [RunnerIds.CnfAmd] = 9, [RunnerIds.CnfGimzzy] = 10, [RunnerIds.CnfOriginal] = 0,
     };

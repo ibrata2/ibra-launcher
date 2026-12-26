@@ -278,5 +278,76 @@
       }
     },
     "isNew": true
+  },
+  {
+    "id": "ibra-darner",
+    "name": "IBRA Darner",
+    "gitUrl": "https://git.gtahub.st/TrustNo1/Darner.git",
+    "dependencies": [],
+    "buildCommands": [],
+    "exe": "darner.exe",
+    "launchArgs": "",
+    "notes": "IBRA edition for Nvidia cards. Starts your installed Darner with its own launch options, and continues the same saves.",
+    "recommended": {
+      "both": {
+        "summary": "Start environment for IBRA Darner",
+        "env": [
+          {
+            "name": "DARNER_MODS",
+            "value": "1",
+            "desc": "Load the .dll and .asi mods."
+          }
+        ]
+      }
+    },
+    "isNew": true
+  },
+  {
+    "id": "ibra-vodka",
+    "name": "IBRA Vodka",
+    "gitUrl": "https://git.gtahub.st/skuza/vodka",
+    "dependencies": [],
+    "buildCommands": [],
+    "exe": "vodka.exe",
+    "launchArgs": "run \"{gameExe}\" --execute",
+    "notes": "IBRA edition for Nvidia cards. Starts your installed Vodka with its own launch options and saves, and the same mods.",
+    "recommended": {
+      "both": {
+        "summary": "Start environment for IBRA Vodka",
+        "env": [
+          {
+            "name": "LARP_NO_MODS",
+            "value": "0",
+            "desc": "Load the .dll and .asi mods (LARP_NO_MODS=1 turns them off)."
+          },
+          {
+            "name": "LARP_MFG_UNLOCKER",
+            "value": "{sourceDir}\\target\\release\\mfg\\MFGUnlocker.dll",
+            "desc": "Built-in MFG-Unlocker for DLSS Frame Generation (RTX 20/30/40)."
+          },
+          {
+            "name": "LARP_DLSS_PATH",
+            "value": "{sourceDir}\\dlss",
+            "desc": "NVIDIA DLSS files from the Runtime download."
+          },
+          {
+            "name": "LARP_STREAMLINE_DIR",
+            "value": "{sourceDir}\\streamline",
+            "desc": "NVIDIA Streamline files from the Runtime download."
+          },
+          {
+            "name": "LARP_FSR_PATH",
+            "value": "{sourceDir}\\fsr",
+            "desc": "AMD FidelityFX files from the Runtime download."
+          },
+          {
+            "name": "LARP_XESS_PATH",
+            "value": "{sourceDir}\\xess",
+            "desc": "Intel XeSS files from the Runtime download."
+          }
+        ]
+      }
+    },
+    "isNew": true
   }
 ]

@@ -36,6 +36,14 @@ internal sealed class RunnerRegistry
     // which page checks it for updates. Both lists open the same CNF panel.
     private static readonly RunnerDefinition[] ListedDefinitions =
     [
+        new(RunnerIds.IbraDarner, RunnerPage.LaunchGame, [SharedEngine],
+            launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
+            capabilities: SharedQuickSetup, engineId: RunnerIds.Darner),
+        new(RunnerIds.IbraVodka, RunnerPage.LaunchGame, [SharedEngine],
+            launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
+            capabilities: DirectRuntime | ConsolePicker | ConsoleArgument | VodkaSettings | RequiresD3D12
+                | SharedQuickSetup | FirstLaunchNotice,
+            launchOptions: LaunchOptionFormat.Larp, engineId: RunnerIds.Vodka),
         new(RunnerIds.Vodka, RunnerPage.LaunchGame, [GitHubRelease],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
             capabilities: VodkaFamilyCapabilities | ProPreset | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
@@ -249,6 +257,11 @@ internal sealed class RunnerRegistry
         // shortcuts all see the same name and installation status.
         if (FindProfile(RunnerIds.Darner) is { } darner)
             darner.Author = "  by TrustNo1-Coder";
+        // The engines stay the work of their authors. Name them beside the IBRA edition.
+        if (FindProfile(RunnerIds.IbraDarner) is { } ibraDarner)
+            ibraDarner.Author = "  Darner engine by TrustNo1-Coder";
+        if (FindProfile(RunnerIds.IbraVodka) is { } ibraVodka)
+            ibraVodka.Author = "  Vodka engine by skuza";
 
         void AddDefault(RunnerProfile profile) => _profilesById.TryAdd(profile.Definition.Id, profile);
 

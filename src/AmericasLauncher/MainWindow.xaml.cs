@@ -105,6 +105,7 @@ public partial class MainWindow : Window
         RunnerService.CustomCacheRoot = _config.CustomCacheDir;
         RunnerService.VodkaRoot = _config.VodkaRoot;
         RunnerService.VodkaInstallDir = _config.VodkaInstallDir;
+        RunnerService.EngineExe = EngineExeFor;   // MainWindow.IbraRunners.cs
 
         MigrateAddedCustomRunners();
         _selection.CurrentChanged += UpdateRunnerView;

@@ -2788,5 +2788,15 @@ Close the game. Click Install and choose a supported installed runner. The launc
 Close the game. Click Install and choose a compatible runner. The launcher copies x3GPS.dll into that runner's mods folder, shown in Mods > Folders. Requires game build 1.0.2.1. Open its menu with Home. ||| أغلق اللعبة واضغط تنصيب واختر مشغلاً متوافقاً. ينسخ اللانشر x3GPS.dll إلى مجلد mods الخاص به المعروض في المودات ← المجلدات. يلزم إصدار اللعبة 1.0.2.1. افتح القائمة بـ Home.
 Close the game. Click Install and choose a listed runner; follow the launcher selection to install the package in that runner's required mods location. Use the built-in Update/Delete controls. Check hotkey conflicts with existing trainers before starting the game. ||| أغلق اللعبة واضغط تنصيب واختر مشغلاً من القائمة؛ اتبع اختيار اللانشر لتثبيت الحزمة في موقع المودات المطلوب لهذا المشغّل. استخدم أزرار التحديث والحذف المدمجة. تأكد من عدم تعارض مفاتيح القوائم الموجودة قبل التشغيل.
 Custom Darner launch options: if DARNER_MODS_DIR points elsewhere, that is the active folder. The built-in folder list and some installers may still use the default location. Verify the destination before installing; for Nightlife and the F4 dictionary, choose the custom folder explicitly. ||| إذا كان DARNER_MODS_DIR في خيارات تشغيل Darner يشير إلى مجلد آخر فهو المجلد الفعلي. قد تستعمل قائمة المجلدات وبعض المثبتات المسار الافتراضي؛ تحقق من الوجهة قبل التثبيت، واختر المجلد المخصص صراحةً في Nightlife وتعريب F4.
+IBRA edition - Darner engine ||| نسخة إبرا - محرك Darner
+IBRA edition - Vodka engine ||| نسخة إبرا - محرك Vodka
+  Darner engine by TrustNo1-Coder |||   محرك Darner من تطوير TrustNo1-Coder
+  Vodka engine by skuza |||   محرك Vodka من تطوير skuza
+IBRA edition for Nvidia cards. Starts your installed Darner with its own launch options, and continues the same saves. ||| نسخة إبرا لكروت Nvidia. تشغّل Darner المثبّت عندك بخيارات تشغيل خاصة بها، وتكمل من الحفظ نفسه.
+IBRA edition for Nvidia cards. Starts your installed Vodka with its own launch options and saves, and the same mods. ||| نسخة إبرا لكروت Nvidia. تشغّل Vodka المثبّت عندك بخيارات تشغيل وحفظ خاصين بها، مع المودات نفسها.
+Open Darner card ||| فتح بطاقة Darner
+Open Vodka card ||| فتح بطاقة Vodka
+This runner uses the engine of the original card. Install and update it there. ||| هذا المشغّل يستعمل محرك البطاقة الأصلية. التثبيت والتحديث يكونان من هناك.
+Install the engine from its original card first. ||| ثبّت المحرك من بطاقته الأصلية أولاً.
 """;
 }

@@ -29,6 +29,23 @@ public sealed class RunnerService
     /// <summary>Vodka-RDNA keeps its saves, cache and mods in its own folder, as its launcher does (the fork's README).</summary>
     public static string VodkaRdnaRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "app.vglalala.vodka-rdna");
 
+    /// <summary>
+    /// Finds the installed executable of the runner an IBRA edition starts. The window sets it, because Darner's
+    /// folder is a launcher setting. Nothing is copied: updating the engine updates the IBRA edition as well.
+    /// </summary>
+    internal static Func<string, string?>? EngineExe { get; set; }
+
+    private static string? SharedExe(RunnerProfile profile)
+    {
+        if (profile.Definition.EngineId is not { } engine) return null;
+        // A path that never exists, so every "is it installed" check answers no until the engine is there.
+        return EngineExe?.Invoke(engine) is { Length: > 0 } exe
+            ? exe : Path.Combine(SourceDir(profile), "engine-not-installed.exe");
+    }
+
+    /// <summary>IBRA Vodka has its own saves and settings, so a different game in progress in Vodka is never touched.</summary>
+    public static string IbraVodkaRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ibra-vodka");
+
     // A profile with a separate data folder can expose it in the installation menu.
     // Unknown profiles must never inherit actions that move Vodka's files.
     internal static string? SeparateDataRoot(RunnerProfile profile)
@@ -36,6 +53,7 @@ public sealed class RunnerService
         var id = profile.Definition.Id;
         if (id == RunnerIds.Vodka) return VodkaRootDirectory;
         if (id == RunnerIds.VodkaRdna) return VodkaRdnaRoot;
+        if (id == RunnerIds.IbraVodka) return IbraVodkaRoot;
         if (id == RunnerIds.Kovak) return KovakRoot;
         return null;
     }
@@ -60,7 +78,8 @@ public sealed class RunnerService
     /// <summary>Vodka keeps mods beside the release even when the player moves its cache and data elsewhere.</summary>
     internal static string? SeparateModsFolder(RunnerProfile profile)
     {
-        if (profile.Definition.Id == RunnerIds.Vodka) return VodkaModsDirectory;
+        // IBRA Vodka loads the mods and trainers already installed for Vodka.
+        if (profile.Definition.Id is RunnerIds.Vodka or RunnerIds.IbraVodka) return VodkaModsDirectory;
         return SeparateDataRoot(profile) is { } root ? Path.Combine(root, "mods") : null;
     }
 
@@ -90,6 +109,7 @@ public sealed class RunnerService
     /// </summary>
     public static string RunDir(RunnerProfile profile)
     {
+        if (SharedExe(profile) is { } shared) return Path.GetDirectoryName(shared)!;
         if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.Root;
         if (LinkedExe(profile) is { } exe) return InstallFinder.RootOf(exe);
         return UsesRelease(profile) ? ReleaseDir(profile) : SourceDir(profile);
@@ -107,6 +127,7 @@ public sealed class RunnerService
     /// (<see cref="UsesRelease"/>), else the built one (<see cref="SourceExePath"/> returns the player's copy first).</summary>
     public static string ExePath(RunnerProfile profile)
     {
+        if (SharedExe(profile) is { } shared) return shared;
         if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.ExePath;
         return GetActiveRelease(profile) is { } release
             ? Path.Combine(ReleaseDir(profile), release.Exe)

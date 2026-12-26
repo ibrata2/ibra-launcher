@@ -21,6 +21,8 @@ public partial class LaunchGameCard : Button
 
     private static readonly Dictionary<string, CardAppearance> Appearances = new(StringComparer.OrdinalIgnoreCase)
     {
+        [RunnerIds.IbraDarner] = new("IBRA edition - Darner engine"),
+        [RunnerIds.IbraVodka] = new("IBRA edition - Vodka engine"),
         [RunnerIds.Vodka] = new("Vodka - Nvidia Only"),
         [RunnerIds.VodkaRdna] = new("Vodka - AMD Radeon"),
         [RunnerIds.Bogdy] = new("Best with AMD", PortraitKey: RunnerIds.FoxHound),

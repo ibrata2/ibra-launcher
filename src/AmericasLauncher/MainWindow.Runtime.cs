@@ -273,8 +273,8 @@ public partial class MainWindow
     private static bool TryRuntimeSet(string runnerId, Dictionary<string, RuntimeCheck.RuntimeSet> manifest, out RuntimeCheck.RuntimeSet set)
     {
         // Project-Kovak and VIctory-Bogdy need the same runtime files as Vodka.
-        if (runnerId is RunnerIds.Vodka or RunnerIds.VodkaRdna or RunnerIds.Kovak or RunnerIds.Bogdy)
-            return manifest.TryGetValue(runnerId is RunnerIds.Kovak or RunnerIds.Bogdy ? RunnerIds.Vodka : runnerId, out set!);
+        if (runnerId is RunnerIds.Vodka or RunnerIds.IbraVodka or RunnerIds.VodkaRdna or RunnerIds.Kovak or RunnerIds.Bogdy)
+            return manifest.TryGetValue(runnerId is RunnerIds.IbraVodka or RunnerIds.Kovak or RunnerIds.Bogdy ? RunnerIds.Vodka : runnerId, out set!);
         if (runnerId == RunnerIds.Lmb)
         {
             // LMB uses the same component files as Vodka, downloaded by its own get-runtimes.ps1.

@@ -21,7 +21,8 @@ public partial class MainWindow
     /// <summary>The mods folder of a runner: Vodka's root\mods (LARP_MODS_DIR), beside bin for the CNF runners, and MiniXS's mods folder.</summary>
     private string? ModsDirFor(string runnerId) => runnerId switch
     {
-        RunnerIds.Vodka => RunnerService.VodkaModsDirectory,
+        RunnerIds.Vodka or RunnerIds.IbraVodka => RunnerService.VodkaModsDirectory,
+        RunnerIds.IbraDarner => Path.Combine(VictoryHome(), "mods"),
         RunnerIds.VodkaRdna => Path.Combine(RunnerService.VodkaRdnaRoot, "mods"),
         RunnerIds.Kovak => Path.Combine(RunnerService.KovakRoot, "mods"),
         RunnerIds.Bogdy => Path.Combine(BogdyPackage.Root, "mods"),

@@ -381,7 +381,7 @@ public partial class MainWindow
 
     private string? SessionModsFolder(string key)
     {
-        if (key == RunnerIds.Darner) return Path.Combine(VictoryHome(), "mods");
+        if (key is RunnerIds.Darner or RunnerIds.IbraDarner) return Path.Combine(VictoryHome(), "mods");
         if (SessionCnf(key) is { } cnf) return Path.Combine(CnfFolderFor(cnf), "mods");
         if (SessionProfile(key) is not { IsCustom: false } profile) return null;
         return RunnerService.SeparateModsFolder(profile) ?? Path.Combine(VictoryBasedHome(), "mods");
