@@ -37,6 +37,8 @@ jobs:
           Write-Host "PASS: $($cards.Count) mod cards with bilingual instructions"
       - name: Test independent application download and integrity
         run: dotnet run --project tests/IbraStandaloneInstallChecks -c Release
+      - name: Test bundled IBRA TRAINER install and backup
+        run: dotnet run --project tests/IbraTrainerInstallChecks -c Release
       - name: Check the runner catalog, IBRA Darner and IBRA Vodka
         run: dotnet run --project tests/RunnerList -c Release
       - name: Restore and publish self-contained x64 WPF executable
@@ -66,6 +68,11 @@ jobs:
           Stop-Process -Id $app.Id -Force
           Write-Host 'PASS: Installed Windows launcher stayed running for 12 seconds.'
           Get-FileHash dist/* -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content dist/SHA256SUMS.txt
+      - name: Upload tested build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: IBRA-Launcher-1.0.5-windows
+          path: dist/
       - name: Publish release with Windows Setup and portable ZIP
         if: github.ref == 'refs/heads/main'
         shell: pwsh
@@ -75,5 +82,5 @@ jobs:
           $tag='v1.0.5'; $commit=(git rev-parse HEAD)
           gh release view $tag *> $null
           if($LASTEXITCODE -eq 0){throw 'Release already exists; bump version rather than silently replacing.'}
-          gh release create $tag dist/IBRA-Launcher-Setup-v1.0.5.exe dist/IbraLauncher-v1.0.5-win-x64.zip dist/SHA256SUMS.txt --target $commit --title 'IBRA Launcher 1.0.5 — Windows' --notes 'Windows x64 application built and verified by installer smoke test. New: IBRA Darner and IBRA Vodka runners on Launch Game. They start the Darner and Vodka already installed on your PC with their own launch options, shortcut and play time; IBRA Darner continues the same saves and IBRA Vodka keeps its own. Engines remain the work of their authors (TrustNo1-Coder and skuza) and are not bundled. Includes standalone VODKA IBRA verified portable download in Settings. Arabic/English, upstream runner catalog, built-in mods, IBRA NIGHTLIFE alpha, Arabic UI/subtitles author download catalog and local F4 Arabic dictionary importer. Every mod now has Arabic and English installation and destination guidance. Third-party packs are not bundled. External runners and gameplay require separate live testing with your legally owned game; no game files are included.'
+          gh release create $tag dist/IBRA-Launcher-Setup-v1.0.5.exe dist/IbraLauncher-v1.0.5-win-x64.zip dist/SHA256SUMS.txt --target $commit --title 'IBRA Launcher 1.0.5 — Windows' --notes 'Windows x64 application built and verified by installer smoke test. New: IBRA Darner and IBRA Vodka runners on Launch Game. They start the Darner and Vodka already installed on your PC with their own launch options, shortcut and play time; IBRA Darner continues the same saves and IBRA Vodka keeps its own. Engines remain the work of their authors (TrustNo1-Coder and skuza) and are not bundled. Includes the IBRA TRAINER alpha in Mods. Includes standalone VODKA IBRA verified portable download in Settings. Arabic/English, upstream runner catalog, built-in mods, IBRA NIGHTLIFE alpha, Arabic UI/subtitles author download catalog and local F4 Arabic dictionary importer. Every mod now has Arabic and English installation and destination guidance. Third-party packs are not bundled. External runners and gameplay require separate live testing with your legally owned game; no game files are included.'
           if($LASTEXITCODE -ne 0){throw 'Release publication failed'}

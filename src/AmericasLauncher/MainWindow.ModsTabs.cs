@@ -19,6 +19,7 @@ public partial class MainWindow
     private void ModPick_Checked(object sender, RoutedEventArgs e)
     {
         if (ModDetailKerosene == null || ModDetailArabicGame == null || ModDetailArabicTrainer == null) return;   // still loading
+        EnsureIbraTrainerCard();
         (FrameworkElement Pick, FrameworkElement Detail)[] mods =
         [
             (ModPickWorldSmith, ModDetailWorldSmith), (ModPickExitGame, ModDetailExitGame), (ModPickTrueKeys, ModDetailTrueKeys), (ModPickMenyoo, ModDetailMenyoo),
@@ -28,6 +29,7 @@ public partial class MainWindow
         ];
         foreach (var (pick, detail) in mods)
             detail.Visibility = ReferenceEquals(pick, sender) ? Visibility.Visible : Visibility.Collapsed;
+        ShowIbraTrainerDetail(sender);
         if (Services.Localizer.Translating) Services.Localizer.ApplyAll();
     }
 }
